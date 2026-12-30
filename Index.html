@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lynxz - Vault</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#050a1a;color:#fff;padding:14px 14px 140px}
+.page{display:none}.page.show{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.logo{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;border-radius:12px;background:#1e3a8a;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;color:#bfdbfe;border:1px solid #3b82f6}.logo b{font-size:21px}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:#0f1a35;border:1px solid #1e3a8a;display:grid;place-items:center;font-size:19px;position:relative}
+.badgeN{position:absolute;top:-6px;right:-6px;background:#2563eb;width:20px;height:20px;border-radius:50%;font-size:11px;display:grid;place-items:center}
+.card{background:linear-gradient(135deg,#1d4ed8,#0a1a4d);border-radius:22px;padding:18px;display:flex;gap:14px;border:1px solid #3b82f6}
+.left{flex:1}.left small{color:#bfdbfe;font-size:14px}.left h1{font-size:62px;line-height:1;margin:4px 0 14px}.left p{color:#bfdbfe;font-size:14px}.left p b{color:#fef08a;font-size:19px;display:block}
+.right{flex:1.3;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mini{background:rgba(0,0,0,.35);border-radius:13px;padding:10px}.mini b{font-size:20px}.mini span{display:block;font-size:12px;color:#fde68a;letter-spacing:1px;margin-top:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.action{background:#0d1733;border:1px solid #1e3a8a;border-radius:18px;padding:14px;display:flex;gap:11px;align-items:center}
+.action i{width:42px;height:42px;border-radius:12px;background:#1e3a8a;display:grid;place-items:center;font-size:20px;color:#bfdbfe}
+.action b{font-size:15px}.action span{font-size:12px;color:#999}
+.folder-head{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}.folder-head h3{font-size:19px}.folder-head div{font-size:14px;color:#aaa}.folder-head div b{color:#93c5fd}
+.folderCard{background:#0f1a35;border:1px solid #1e3a8a;border-radius:20px;padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.folderIcon{width:56px;height:56px;background:#1e3a8a;border-radius:15px;display:grid;place-items:center;font-size:26px;flex-shrink:0}.folderInfo{flex:1}.folderInfo b{font-size:18px}.folderInfo small{color:#aaa;display:block;margin-top:3px}
+.countBadge{background:#2563eb;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex-shrink:0}.iconMini{width:44px;height:44px;border-radius:12px;background:#0d1733;border:1px solid #1e3a8a;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.btn-folder{width:100%;background:linear-gradient(90deg,#2563eb,#1d4ed8);border:1px solid #60a5fa;color:#fff;padding:16px;border-radius:16px;font-weight:700;font-size:16px}
+.akunHeader{display:flex;align-items:center;gap:12px;margin:-14px -14px 16px;padding:16px 14px;background:linear-gradient(180deg,#1e3a8a,#0a1a4d);border-bottom:1px solid #1e3a8a}
+.backBtn{width:44px;height:44px;border-radius:50%;background:#0f1a35;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.akunHeaderInfo{flex:1}.akunHeaderInfo b{font-size:22px}.akunHeaderInfo small{color:#d6d3d1;display:block;margin-top:2px}
+.btnIsi{background:#93c5fd;color:#000;border:none;padding:12px 20px;border-radius:14px;font-weight:800;font-size:16px}
+.pills{display:flex;gap:9px;overflow:auto;padding-bottom:4px}.pills button{white-space:nowrap;background:#0f1a35;border:1px solid #1e3a8a;color:#d6d3d1;padding:11px 18px;border-radius:999px;font-size:15px}.pills button.on{background:#1d4ed8;color:#fff;border-color:#60a5fa}
+.search{width:100%;background:#0a1230;border:1px solid #1e3a8a;border-radius:14px;padding:15px;color:#fff;margin:14px 0 12px;font-size:16px}
+.drops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}.drops select{background:#0f1a35;border:1px solid #1e3a8a;color:#fff;padding:12px 8px;border-radius:13px;font-size:14px}
+.status{display:flex;gap:9px;overflow:auto;margin-bottom:14px}.status button{white-space:nowrap;background:#0f1a35;border:1px solid #1e3a8a;color:#d6d3d1;padding:10px 17px;border-radius:999px;font-size:14px}.status button.on{background:#1d4ed8;color:#fff;border-color:#60a5fa}
+.folderbar{background:#0f1a35;border:1px solid #1e3a8a;border-radius:14px;padding:13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.scanbtn{background:#1d4ed8;border:1px solid #60a5fa;color:#dbeafe;padding:9px 15px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}.box{background:#0f1a35;border:1px solid #1e3a8a;border-radius:15px;padding:13px;min-height:72px}.box.on{background:#1d4ed8;border-color:#60a5fa}.box small{color:#d6d3d1;font-size:13px;display:block}.box b{font-size:22px}
+.badge-head{display:flex;justify-content:space-between;margin:20px 0 12px;color:#d6d3d1}.badge-head b{color:#93c5fd}
+.badges{display:flex;gap:9px;flex-wrap:wrap}.badges button{background:#0f1a35;border:1px solid #1e3a8a;color:#d6d3d1;padding:10px 15px;border-radius:999px}.badges button.on{background:#2563eb;color:#fff}
+.item{background:#0f1a35;border:1px solid #1e3a8a;border-radius:15px;padding:13px;margin-top:12px}.item small{color:#aaa;display:block;margin-top:4px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{font-size:11px;background:#050a1a;padding:5px 9px;border-radius:20px;border:1px solid #1e3a8a}
+.btn-big{width:100%;background:linear-gradient(90deg,#2563eb,#1d4ed8);border:none;color:#fff;padding:16px;border-radius:16px;font-weight:700;margin-top:12px}
+.fab{position:fixed;right:18px;bottom:128px;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border:none;color:#fff;font-size:30px;z-index:10}
+.fabFolder{position:fixed;right:18px;bottom:198px;width:58px;height:58px;border-radius:50%;background:#93c5fd;border:none;font-size:26px;z-index:10}
+.nav{position:fixed;left:12px;right:12px;bottom:10px;background:#0f1a35;border:1px solid #1e3a8a;border-radius:28px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px;z-index:9}
+.nav button{background:none;border:none;color:#a8a29e;font-size:11px;padding:6px}.nav button.on{color:#fff}.nav button.on span{background:#93c5fd;color:#000;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;margin:0 auto}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:20;place-items:end}.modal.open{display:grid}
+.sheet{background:#0f1a35;width:100%;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow:auto}
+.sheet input,.sheet select,.sheet textarea{width:100%;background:#050a1a;border:1px solid #1e3a8a;color:#fff;padding:13px;border-radius:12px;margin:8px 0}
+.sheet textarea{min-height:160px}.sheet button{width:100%;background:#2563eb;border:none;color:#fff;padding:14px;border-radius:12px;font-weight:700;margin-top:10px}
+label{font-size:12px;color:#aaa}
+.exportSheet{background:#0a1230;border:1px solid #1e3a8a;border-radius:26px;padding:20px 18px 24px}
+.btnCombo{width:100%;background:linear-gradient(90deg,#2563eb,#1d4ed8);border:1px solid #93c5fd;color:#fff;padding:17px;border-radius:15px;font-size:18px;font-weight:800}
+.btnExport{width:100%;background:#1e3a8a;border:1px solid #3b82f6;color:#fff;padding:16px;border-radius:15px;font-size:17px;font-weight:600;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo"><div class="avatar">L</div><b>Lynxz</b></div><div style="display:flex;gap:10px"><div class="iconbtn">⛭</div><div class="iconbtn">🔔<div class="badgeN">0</div></div></div></div>
+
+<div id="pBeranda" class="page show">
+<div class="card"><div class="left"><small>Total akun vault</small><h1 id="totalAkun">0</h1><p>Total mark<b id="totalMark">0</b></p></div><div class="right"><div class="mini"><b id="rapC">0</b><span>RAP</span></div><div class="mini"><b id="korC">0</b><span>KOR</span></div><div class="mini"><b id="hlC">0</b><span>HL</span></div><div class="mini"><b id="malviC">0</b><span>MALVI</span></div></div></div>
+<div class="row"><div class="action" onclick="openModal()"><i>+</i><div><b>Tambah data</b><br><span>isi ress baru</span></div></div><div class="action" onclick="showPage('pAkun')"><i>▦</i><div><b>Semua stok</b><br><span id="stokLabel">0 akun</span></div></div></div>
+<div class="folder-head"><h3>Folder data (<span class="folderCount">2</span>)</h3><div>Sampah (0) &nbsp; <b onclick="tambahFolder()">+ Baru</b></div></div>
+<div class="folderListBeranda"></div>
+<button class="btn-folder" onclick="tambahFolder()">📁 &nbsp; Buat folder baru</button>
+</div>
+
+<div id="pAkun" class="page">
+<div class="akunHeader"><div class="backBtn" onclick="showPage('pBeranda')">←</div><div class="akunHeaderInfo"><b>Semua Folder</b><small><span id="hAkun">0</span> akun &nbsp;·&nbsp; RAP <span id="hRap">0</span> &nbsp;·&nbsp; Mark <span id="hMark">0</span></small></div><button class="btnIsi" onclick="openModal()">+ Isi</button></div>
+<div class="pills"><button class="on">Semua <span id="cSemua">0</span></button><button>Utama <span id="cUtama">0</span></button><button>Neon <span id="cNeon">0</span></button><button onclick="tambahFolder()">+ Folder</button></div>
+<input class="search" id="search" oninput="render()" placeholder="🔍 Cari username, negara, IP, item...">
+<div class="drops"><select id="negara" onchange="render()"><option value="ALL">Negara ▾</option><option>ID</option><option>US</option><option>PH</option><option>BR</option></select><select id="limited" onchange="render()"><option value="ALL">Limited/GP ▾</option><option>HEADLESS</option><option>KORBLOX</option><option>LIMITED</option><option>GP</option></select><select id="urutan" onchange="render()"><option value="BARU">Urutan ▾</option><option value="RAP">RAP Tertinggi</option><option value="NAMA">Nama A-Z</option></select></div>
+<div class="status"><button class="on" onclick="setStatus('ALL',this)">Semua <span id="sAll">0</span></button><button onclick="setStatus('PENDING',this)">Pending <span>0</span></button><button onclick="setStatus('VALID',this)">Valid <span id="sValid">0</span></button><button onclick="setStatus('INVALID',this)">Invalid <span id="sInvalid">0</span></button></div>
+<div class="folderbar"><span>🟡 Folder <b>Semua Folder · <span id="folderTotal">0</span></b></span><button class="scanbtn" onclick="showPage('pScan')">▤ Scan GP</button></div>
+<div class="grid" id="stats"></div>
+<div class="badge-head"><span>Filter Badge Game</span><b>Selesai (0)</b></div>
+<div class="badges"><button class="on" onclick="setBadge('ALL',this)">Semua Badge (0)</button><button onclick="setBadge('ACC',this)">ACC (0)</button><button onclick="setBadge('OTH',this)">OTH (0)</button><button onclick="setBadge('BF',this)">BF (0)</button><button onclick="setBadge('EVADE',this)">EVADE (0)</button><button onclick="setBadge('MM2',this)">MM2 (0)</button></div>
+<div id="list"></div>
+</div>
+
+<div id="pScan" class="page">
+<h2>⌜⌝ Scan - Unlimited ∞</h2><p style="color:#aaa;font-size:13px;margin:8px 0">Ga ada batas 1K, paste ribuan pun masuk semua.<br>Format: <b style="color:#fff">username:password | negara | rap | spek | jenis | status | badge</b></p>
+<textarea id="scanText2" style="width:100%;background:#050a1a;border:1px solid #1e3a8a;color:#fff;padding:13px;border-radius:12px;min-height:220px" placeholder="Paste ribuan akun di sini..."></textarea>
+<input type="file" id="scanFile2" accept=".txt,.csv" style="margin:10px 0">
+<button class="btn-big" onclick="doScan2()">SCAN SEMUA - ∞</button><p id="scanInfo2" style="color:#93c5fd;margin-top:8px"></p>
+</div>
+
+<div id="pFolder" class="page">
+<div class="folder-head"><h3>Folder data (<span class="folderCount">2</span>)</h3><div>Sampah (0) &nbsp; <b onclick="tambahFolder()">+ Baru</b></div></div>
+<div class="folderListBeranda"></div>
+<button class="btn-folder" onclick="tambahFolder()">📁 &nbsp; Buat folder baru</button>
+</div>
+
+<button class="fabFolder" onclick="showPage('pFolder')">📁</button>
+<button class="fab" onclick="openModal()">+</button>
+<div class="nav">
+<button class="on" onclick="showPage('pBeranda',this)"><span>⌂</span><br>Beranda</button>
+<button onclick="showPage('pAkun',this)">▦<br>Akun</button>
+<button onclick="showPage('pScan',this)">⌜⌝<br>Scan</button>
+<button onclick="openExport()">↓<br>Export</button>
+<button onclick="showPage('pFolder',this)">▭<br>Folder</button>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target==this)closeModal()"><div class="sheet"><h3>Tambah Akun / Isi</h3>
+<label>Username</label><input id="nama" placeholder="username">
+<label>Password</label><input id="pwIn" placeholder="password">
+<label>Folder Tujuan</label><select id="folderPilih"></select>
+<label>Negara / IP</label><input id="negaraIn" placeholder="ID">
+<label>RAP</label><input id="rapIn" type="number" placeholder="50000">
+<label>Mark (Harga)</label><input id="markIn" type="number" placeholder="35000">
+<label>Spek / Item</label><input id="spek" placeholder="Korblox, Headless, Limited, dll">
+<label>Jenis Data</label><select id="jenis"><option>DATPOL</option><option>DATPEN</option><option>DATVER</option><option>VERIF</option></select>
+<label>Status</label><select id="statusIn"><option>VALID</option><option>INVALID</option><option>PENDING</option><option>SECURE</option><option>CROSS</option><option>BELUM DICEK</option><option>GAGAL</option></select>
+<label>Badge Game</label><select id="badge"><option>ACC</option><option>OTH</option><option>BF</option><option>EVADE</option><option>MM2</option></select>
+<label>Kategori</label><select id="kategori"><option>RAP</option><option>KOR</option><option>HL</option><option>MALVI</option></select>
+<button onclick="saveData()">Simpan</button><button style="background:#333" onclick="closeModal()">Batal</button></div></div>
+
+<div class="modal" id="exportModal" onclick="if(event.target==this)closeExport()"><div class="sheet exportSheet">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px">Export · Semua Folder (<span id="exportCount">0</span>)</h2><button onclick="closeExport()" style="width:44px;background:#1e3a8a;border:1px solid #3b82f6;border-radius:12px">✕</button></div>
+<button class="btnCombo" onclick="copyCombo()">⧉ &nbsp; Copy Combo (usn:pw)</button>
+<button class="btnExport" onclick="copyRaw()">Copy Format Asli (raw)</button>
+<button class="btnExport" onclick="copyUsername()">Copy Username Saja</button>
+<button class="btnExport" onclick="downloadTxt()">Download File .txt</button>
+<p id="exportInfo" style="color:#93c5fd;font-size:13px;margin-top:10px;text-align:center"></p>
+</div></div>
+
+<script>
+let folders = JSON.parse(localStorage.getItem('lynxzBlue')||'[{"nama":"Utama","items":[]},{"nama":"Neon","items":[]}]');
+let curStatus='ALL', curBadge='ALL';
+function allData(){let a=[]; folders.forEach(f=>f.items.forEach(d=>a.push(d))); return a;}
+function save(){localStorage.setItem('lynxzBlue',JSON.stringify(folders));render();}
+function showPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show')); document.getElementById(id).classList.add('show'); document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on')); if(el)el.classList.add('on'); else {let m={'pBeranda':0,'pAkun':1,'pScan':2,'pFolder':4}; if(m[id]!==undefined) document.querySelectorAll('.nav button')[m[id]].classList.add('on');} window.scrollTo(0,0); render();}
+function setStatus(s,el){curStatus=s;document.querySelectorAll('.status button').forEach(b=>b.classList.remove('on'));el.classList.add('on');render();}
+function setBadge(b,el){curBadge=b;document.querySelectorAll('.badges button').forEach(x=>x.classList.remove('on'));el.classList.add('on');render();}
+function tambahFolder(){let n=prompt('Nama folder baru:','Folder '+(folders.length+1)); if(n){folders.push({nama:n,items:[]}); save();}}
+function editFolder(i){let n=prompt('Ganti nama folder:',folders[i].nama); if(n){folders[i].nama=n; save();}}
+function hapusFolder(i){if(confirm('Hapus folder '+folders[i].nama+'?')){folders.splice(i,1); save();}}
+function render(){
+ let data=allData();
+ let q=(document.getElementById('search').value||'').toLowerCase();
+ let neg=document.getElementById('negara').value, lim=document.getElementById('limited').value, urut=document.getElementById('urutan').value;
+ let totalRap=0,totalMark=0,c={RAP:0,KOR:0,HL:0,MALVI:0};
+ data.forEach(d=>{totalRap+=Number(d.rap||0); totalMark+=Number(d.mark||d.rap||0); if(c[d.kategori]!==undefined)c[d.kategori]++;});
+ document.getElementById('totalAkun').innerText=data.length; document.getElementById('stokLabel').innerText=data.length+' akun';
+ document.getElementById('totalMark').innerText=totalMark.toLocaleString('id-ID');
+ document.getElementById('rapC').innerText=c.RAP; document.getElementById('korC').innerText=c.KOR; document.getElementById('hlC').innerText=c.HL; document.getElementById('malviC').innerText=c.MALVI;
+ document.querySelectorAll('.folderCount').forEach(e=>e.innerText=folders.length); document.getElementById('folderTotal').innerText=data.length; document.getElementById('exportCount').innerText=data.length;
+ document.getElementById('hAkun').innerText=data.length; document.getElementById('hRap').innerText=totalRap.toLocaleString('id-ID'); document.getElementById('hMark').innerText=totalMark.toLocaleString('id-ID');
+ document.getElementById('cSemua').innerText=data.length; document.getElementById('cUtama').innerText=folders[0]?folders[0].items.length:0; document.getElementById('cNeon').innerText=folders[1]?folders[1].items.length:0;
+ document.getElementById('sAll').innerText=data.length; document.getElementById('sValid').innerText=data.filter(d=>d.status=='VALID').length; document.getElementById('sInvalid').innerText=data.filter(d=>d.status=='INVALID').length;
+ document.getElementById('folderPilih').innerHTML=folders.map((f,i)=>`<option value="${i}">${f.nama}</option>`).join('');
+ let folderHtml=folders.map((f,i)=>{let fr=f.items.reduce((s,x)=>s+Number(x.rap||0),0), fm=f.items.reduce((s,x)=>s+Number(x.mark||x.rap||0),0); let kor=f.items.filter(x=>x.kategori=='KOR').length, hl=f.items.filter(x=>x.kategori=='HL').length; return `<div class="folderCard" onclick="showPage('pAkun')"><div class="folderIcon">📁</div><div class="folderInfo"><b>${f.nama}</b><small>RAP ${fr.toLocaleString('id-ID')} · Mark ${fm.toLocaleString('id-ID')} · KOR ${kor} · HL ${hl}</small></div><div class="countBadge">${f.items.length}</div>${i>0?`<div class="iconMini" onclick="event.stopPropagation();editFolder(${i})">✏️</div><div class="iconMini" onclick="event.stopPropagation();hapusFolder(${i})">🗑️</div>`:''}</div>`;}).join('');
+ document.querySelectorAll('.folderListBeranda').forEach(e=>e.innerHTML=folderHtml);
+ let cnt={ALL:data.length,VALID:0,INVALID:0,SECURE:0,CROSS:0,BELUM:0,GAGAL:0,LIMITED:0,HEADLESS:0,KORBLOX:0,MALIV:0,VERIFMAIL:0,DATPOL:0,PRIVAT:0};
+ data.forEach(d=>{if(d.status=='VALID')cnt.VALID++; if(d.status=='INVALID')cnt.INVALID++; if(d.status=='SECURE')cnt.SECURE++; if(d.status=='CROSS')cnt.CROSS++; if(d.status=='BELUM DICEK')cnt.BELUM++; if(d.status=='GAGAL')cnt.GAGAL++; if((d.spek||'').toUpperCase().includes('LIMITED'))cnt.LIMITED++; if((d.spek||'').toUpperCase().includes('HEADLESS'))cnt.HEADLESS++; if((d.spek||'').toUpperCase().includes('KORBLOX'))cnt.KORBLOX++; if((d.spek||'').toUpperCase().includes('MALIV'))cnt.MALIV++; if(d.jenis=='VERIF')cnt.VERIFMAIL++; if(d.jenis=='DATPOL'||d.jenis=='DATPEN')cnt.DATPOL++;});
+ let stats=[['Semua status',cnt.ALL,true],['Valid',cnt.VALID,false],['Invalid',cnt.INVALID,false],['Secure',cnt.SECURE,false],['Cross',cnt.CROSS,false],['Belum dicek',cnt.BELUM,false],['Gagal',cnt.GAGAL,false],['Limited',cnt.LIMITED,false],['Headless',cnt.HEADLESS,false],['Korblox',cnt.KORBLOX,false],['Maliv',cnt.MALIV,false],['Verif mail',cnt.VERIFMAIL,false],['Datpol/datpen',cnt.DATPOL,false],['Privat',cnt.PRIVAT,false],['Total RAP',totalRap.toLocaleString('id-ID'),false]];
+ document.getElementById('stats').innerHTML=stats.map(s=>`<div class="box ${s[2]?'on':''}"><small>${s[0]}</small><b>${s[1]}</b></div>`).join('');
+ let filtered=data.filter(d=>{if(curStatus!=='ALL'&&d.status!==curStatus)return false; if(curBadge!=='ALL'&&d.badge!==curBadge)return false; if(neg!=='ALL'&&d.negara!==neg)return false; if(lim!=='ALL'&&!(d.spek||'').toUpperCase().includes(lim))return false; if(q&&!(d.nama+' '+d.negara+' '+d.spek+' '+d.jenis).toLowerCase().includes(q))return false; return true;});
+ if(urut=='RAP')filtered.sort((a,b)=>b.rap-a.rap); if(urut=='NAMA')filtered.sort((a,b)=>a.nama.localeCompare(b.nama));
+ document.getElementById('list').innerHTML=filtered.length==0?'<p style="color:#999;text-align:center;margin-top:20px">Belum ada akun. Pencet + Isi / Scan GP.</p>':filtered.map(d=>`<div class="item"><b>${d.nama}</b><small>${d.negara} • RAP ${Number(d.rap).toLocaleString('id-ID')} • ${d.spek}</small><div class="tags"><span class="tag">${d.jenis}</span><span class="tag">${d.status}</span><span class="tag">${d.badge}</span><span class="tag">${d.kategori}</span></div></div>`).join('');
+}
+function openModal(){document.getElementById('modal').classList.add('open')}function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openExport(){document.getElementById('exportModal').classList.add('open')}function closeExport(){document.getElementById('exportModal').classList.remove('open')}
+function saveData(){let fi=document.getElementById('folderPilih').value; folders[fi].items.push({nama:document.getElementById('nama').value||'Akun',pw:document.getElementById('pwIn').value||'',negara:document.getElementById('negaraIn').value||'ID',rap:document.getElementById('rapIn').value||0,mark:document.getElementById('markIn').value||0,spek:document.getElementById('spek').value||'-',jenis:document.getElementById('jenis').value,status:document.getElementById('statusIn').value,badge:document.getElementById('badge').value,kategori:document.getElementById('kategori').value}); closeModal(); save();}
+function doScan2(){let t=document.getElementById('scanText2').value.trim(); if(!t){alert('Paste dulu');return;} let lines=t.split('\n').filter(l=>l.trim()!==''); let masuk=0,i=0; function batch(){let end=Math.min(i+500,lines.length); for(;i<end;i++){let p=lines[i].split('|').map(s=>s.trim()); let up=(p[0]||'').split(':'); folders[0].items.push({nama:up[0]||'Akun',pw:up[1]||'',negara:p[1]||'ID',rap:parseInt(p[2])||0,mark:parseInt(p[2])||0,spek:p[3]||'-',jenis:(p[4]||'DATPOL').toUpperCase(),status:(p[5]||'VALID').toUpperCase(),badge:(p[6]||'ACC').toUpperCase(),kategori:'RAP'}); masuk++;} document.getElementById('scanInfo2').innerText='Masuk '+masuk+' / '+lines.length; if(i<lines.length)setTimeout(batch,10); else{document.getElementById('scanText2').value=''; save(); alert('Berhasil scan '+masuk+' akun unlimited!');}} batch();}
+document.getElementById('scanFile2').addEventListener('change',e=>{let f=e.target.files[0]; if(!f)return; let r=new FileReader(); r.onload=()=>{document.getElementById('scanText2').value=r.result}; r.readAsText(f);});
+function copyCombo(){let t=allData().map(d=>`${d.nama}:${d.pw||''}`).join('\n'); if(!t){alert('Belum ada data');return;} navigator.clipboard.writeText(t); document.getElementById('exportInfo').innerText='Ke-copy '+allData().length+' combo usn:pw!';}
+function copyRaw(){let t=allData().map(d=>`${d.nama}:${d.pw||''} | ${d.negara} | ${d.rap} | ${d.spek} | ${d.jenis} | ${d.status}`).join('\n'); navigator.clipboard.writeText(t||'Kosong'); document.getElementById('exportInfo').innerText='Ke-copy format asli!';}
+function copyUsername(){let t=allData().map(d=>d.nama).join('\n'); navigator.clipboard.writeText(t||'Kosong'); document.getElementById('exportInfo').innerText='Ke-copy username doang!';}
+function downloadTxt(){let t=allData().map(d=>`${d.nama}:${d.pw||''} | ${d.negara} | ${d.rap} | ${d.spek} | ${d.jenis} | ${d.status}`).join('\n')||'Kosong'; let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'})); a.download='lynxz-export.txt'; a.click(); document.getElementById('exportInfo').innerText='File .txt ke-download!';}
+render();
+</script>
+</body>
+</html>
